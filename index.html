@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>एg ka Happy Bdayy❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600&display=swap');
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-image: url('cute_background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Nunito', sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: rgb(198, 4, 72);
+            font-size: clamp(1.6rem, 7vw, 3rem);
+            margin-top: 36px;
+            margin-bottom: 4px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.8), 2px 2px #fff;
+            line-height: 1.2;
+            width: 100%;
+        }
+
+        p.subtitle {
+            font-size: clamp(0.85rem, 3.5vw, 1.2rem);
+            color: #333;
+            margin-bottom: 28px;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+            width: 100%;
+            padding: 0 8px;
+        }
+
+        .characters-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(12px, 3vw, 22px);
+            width: 100%;
+            max-width: 800px;
+            z-index: 2;
+            padding: 0 8px;
+        }
+
+        .character {
+            font-size: clamp(2rem, 8vw, 4rem);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            width: clamp(72px, 20vw, 100px);
+            height: clamp(72px, 20vw, 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            flex-shrink: 0;
+        }
+
+        .character:active {
+            transform: scale(0.88) rotate(-5deg);
+            background: rgba(255,255,255,1);
+        }
+
+        @media (hover: hover) {
+            .character:hover {
+                transform: scale(1.15) rotate(5deg);
+                box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+                background: rgba(255,255,255,1);
+            }
+        }
+
+        .message-box {
+            margin-top: 24px;
+            margin-bottom: 20px;
+            min-height: 100px;
+            font-size: clamp(0.88rem, 3.5vw, 1.1rem);
+            line-height: 1.7;
+            color: #444;
+            background: rgba(255,255,255,0.96);
+            padding: clamp(16px, 4vw, 25px) clamp(18px, 5vw, 35px);
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.14);
+            width: 100%;
+            max-width: 900px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        .surprise-btn {
+            margin-top: auto;
+            margin-bottom: 20px;
+            padding: clamp(12px, 3vw, 15px) clamp(28px, 8vw, 40px);
+            font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+            font-family: 'Fredoka One', cursive;
+            background: linear-gradient(135deg, rgb(245,245,0), rgba(253,143,187,0.815));
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            color: rgb(198, 4, 4);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(255,77,148,0.3);
+            transition: all 0.3s ease;
+            z-index: 2;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            max-width: 90%;
+        }
+        
+        .surprise-btn:active {
+            transform: scale(0.96);
+        }
+
+        @media (hover: hover) {
+            .surprise-btn:hover {
+                transform: translateY(-3px);
+                background: linear-gradient(135deg, rgba(253,143,187,0.815), rgba(245,245,0));
+                box-shadow: 0 12px 20px rgba(255,77,148,0.5);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Responsive breakpoints */
+        @media (max-width: 400px) {
+            .characters-container {
+                gap: 10px;
+            }
+            .character {
+                width: 68px;
+                height: 68px;
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            body {
+                padding: 0 32px 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="soundPenguin" src="penguin.mp3"></audio>
+    <audio id="soundPanda" src="panda.mp3"></audio>
+    <audio id="soundDinosaur" src="dinosaur.mp3"></audio>
+    <audio id="soundBaby" src="baby.mp3"></audio>
+    <audio id="soundLight" src="light.mp3"></audio>
+    <audio id="bdayMusic" src="birthday-song.mp3"></audio>
+
+    <h1>Happy Birthday एg 💖</h1>
+    <p class="subtitle">Each one deserves a tap 😜 one by one 💋</p>
+
+    <div class="characters-container">
+        <div class="character floating" style="animation-delay: 1s;"   onclick="interact('dino',  'soundDinosaur')">🦖</div>
+        <div class="character floating" style="animation-delay: 0s;"   onclick="interact('pengu', 'soundPenguin')">🐧</div>
+        <div class="character floating" style="animation-delay: 0.5s;" onclick="interact('panda', 'soundPanda')">🧸</div>
+        <div class="character floating" style="animation-delay: 1.5s;" onclick="interact('child', 'soundBaby')">👶🏻</div>
+        <div class="character floating" style="animation-delay: 2s;"   onclick="interact('light', 'soundLight')">⚡</div>
+    </div>
+
+    <div id="messageDisplay" class="message-box"></div>
+
+    <button class="surprise-btn" onclick="bigSurprise()">Spank me Later 💋</button>
+
+    <script>
+       const texts = {
+            pengu: `What would I even do without you?    🥺🥺\nI wanna hold your hands and go long way ahead 🤝🥺\nLike pingus travel miles across the ice but always know exactly where 🏠 is, thats you for me.`,
+            panda: `imagine mixture of panda and teddy okiee😜\nA big huggie from golu 🧸🐾 \nwho's just overflowing and glowing-glowing with your love for me and my love for you.💖\nLike a Pingu on the ice ❄️, I waddle to my home, With you by my side, I never have to roam. 🏠\nOnce I reach my human, the Pingu turns to Panda, I'll flop right on your chest, no matter the agenda🐾\n(this poem is written by ai coz pingu can't write poems😛)`,
+            dino: `You are a diiino-miteee meri jaaan muuaaah💥💋\nI'm so proud of how you've grown and glown by your discipline and the amount of knowledge you have i always adore that. ✨My eyes still looks for you, my heart excites to meet you like the initial days when i saw you....`,
+            child: `I love being your little child 👶🏻. After being the responsible one all day, I just want to be loved by you.\nIn your arms, the strom inside feels mild. 🏠💖`,
+            light: `pta hai एg when i lost my father and then grandfather i found you. 🕊️\nI'll always carry that sadness of not having them here but i am so grateful and thankful to god that i could have you in my life and you chose meeee as your partner. that void can't be filled but the care, respect and love you gave its healing what you didn't break. \nif i lose a chance to become your forever I'll lose my shine, my glow, my light, and my smile again.\nwriting this brings tears to my eyes. 🥺\nThrough every storm and every sunny day,☀️ I'm your little Pingu, and I'm here to stay. 🐧🏠💖\nAp hoto sabb achha hai 🥺 Ik Duniya Sapnon Si Hai, Aap Ho Toh Ispe Yakeen Hai 🥺 `
+        };
+
+        // Helper function to stop all sounds and the main song
+        function stopAllAudio() {
+            const allAudios = document.querySelectorAll('audio');
+            allAudios.forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+        }
+
+        function interact(key, soundId) {
+            // 1. Stop everything else first
+            stopAllAudio();
+
+            // 2. Play the specific animal sound
+            const sound = document.getElementById(soundId);
+            if (sound) {
+                sound.play().catch(e => console.log(`Sound file missing`));
+            }
+            showMessage(texts[key]);
+        }
+
+        function showMessage(text) {
+            const msgBox = document.getElementById('messageDisplay');
+            msgBox.style.opacity = '0';
+            setTimeout(() => {
+                msgBox.innerText = text;
+                msgBox.style.opacity = '1';
+                setTimeout(() => {
+                    msgBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }, 200);
+        }
+
+        function bigSurprise() {
+            // 1. Stop animal sounds if they are playing
+            stopAllAudio();
+
+            // 2. Play the main birthday song
+            const music = document.getElementById('bdayMusic');
+            music.play().catch(e => console.log("Song file missing"));
+            
+            showMessage("Happy Happy Birthday💋 Happy Birthdayyy 💖 Happy Happyy Birthday To youu🎈");
+            shootConfetti();
+        }
+
+        function shootConfetti() {
+            const emojis = ['🎉', '💖', '🎂', '✨', '🎈', '💋', '❤️'];
+            for (let round = 0; round < 2; round++) {
+                for (let i = 0; i < 70; i++) {
+                    const conf = document.createElement('div');
+                    conf.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    conf.style.position = 'fixed';
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.top = round === 0 ? '-50px' : '0px';
+                    conf.style.fontSize = Math.random() * 18 + 16 + 'px';
+                    conf.style.pointerEvents = 'none';
+                    conf.style.zIndex = '1000';
+                    const duration = Math.random() * 3 + 2;
+                    conf.style.transition = `transform ${duration}s linear, top ${duration}s linear`;
+                    document.body.appendChild(conf);
+                    setTimeout(() => {
+                        conf.style.top = '110vh';
+                        conf.style.transform = `rotate(${Math.random() * 720}deg)`;
+                    }, 50);
+                    setTimeout(() => conf.remove(), duration * 1000 + 100);
+                }
+            }
+        }   </script>
+</body>
+
+</html>
